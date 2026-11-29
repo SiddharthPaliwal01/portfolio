@@ -1,27 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Siddharth Paliwal - AI Engineer & Developer</title>
-    <meta name="description" content="AI Engineer and Developer building intelligent systems that solve real problems. Specializing in Machine Learning, Deep Learning, and scalable web applications." />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      // Pick the theme before first paint so the page never flashes the wrong background. Mirrors initialTheme() in src/themes/registry.ts.
+      (function () {
+        var t = "matrix";
+        try {
+          var q = new URLSearchParams(location.search).get("theme");
+          var s = localStorage.getItem("sp-theme");
+          if (q === "matrix" || q === "lofi") t = q;
+          else if (s === "matrix" || s === "lofi") t = s;
+        } catch (e) {}
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <title>Siddharth Paliwal · Software Developer, GenAI &amp; Voice AI</title>
+    <meta
+      name="description"
+      content="Software developer building GenAI applications and full-stack products. Works on Vaani, a production voice AI agent, at Inka Insurance. Previously trained GANs at DRDO."
+    />
     <meta name="author" content="Siddharth Paliwal" />
-    <meta name="keywords" content="AI Engineer, Machine Learning, Deep Learning, Web Developer, Python, TensorFlow, React, Portfolio" />
+    <link rel="canonical" href="https://siddharthpaliwal.me/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%2300ff41'%3E&gt;_%3C/text%3E%3C/svg%3E"
+    />
 
-    <meta property="og:title" content="Siddharth Paliwal - AI Engineer & Developer" />
-    <meta property="og:description" content="Building intelligent systems that solve real problems. Specializing in AI/ML, web development, and user-centered design." />
+    <meta property="og:title" content="Siddharth Paliwal · Software Developer, GenAI & Voice AI" />
+    <meta property="og:description" content="Building voice AI agents, RAG pipelines and full-stack products." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://siddharthpaliwal.dev" />
-    <meta property="og:image" content="/placeholder.svg" />
+    <meta property="og:url" content="https://siddharthpaliwal.me/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Siddharth Paliwal · Software Developer, GenAI & Voice AI" />
+    <meta name="twitter:description" content="Building voice AI agents, RAG pipelines and full-stack products." />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Siddharth Paliwal - AI Engineer & Developer" />
-    <meta name="twitter:description" content="Building intelligent systems that solve real problems" />
-    <meta name="twitter:image" content="/placeholder.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <!-- Lofi theme fonts are added by src/themes/lofi/fonts.ts only when that theme loads. -->
   </head>
 
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="color: #00ff41; font-family: monospace; padding: 16px">
+        Siddharth Paliwal, Software Developer (GenAI · Voice AI). Enable JavaScript to view this site, or email paliwalsiddharth4@gmail.com.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

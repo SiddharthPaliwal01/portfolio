@@ -1,0 +1,407 @@
+/* Lofi theme. Loaded only with the lofi chunk; every class is prefixed `lf-` so nothing clashes with Matrix. */
+
+.lofi {
+  --ink: #2a2140;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #f6eedd;
+  color: var(--ink);
+}
+
+/* ---------- film grain over everything ---------- */
+.lf-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.13  0 0 0 0 0.25  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: lf-grain 0.9s steps(5) infinite;
+}
+@keyframes lf-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* ---------- section scaffolding ---------- */
+.lf-section {
+  position: relative;
+  padding: 6rem 0;
+  scroll-margin-top: 5rem;
+}
+@media (min-width: 640px) {
+  .lf-section { padding: 8rem 0; }
+}
+.lf-wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: 16px; /* inline only, so Tailwind pt-/pb- utilities still apply */
+}
+@media (min-width: 640px) {
+  .lf-wrap { padding-inline: 24px; }
+}
+
+/* chunky button with a hard offset shadow that "presses" */
+.lf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fffaf1;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring), background 0.2s;
+}
+.lf-btn:hover {
+  transform: translate(-2px, -2px) rotate(-1.5deg);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.lf-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.lf-btn-hot { background: #ff7a5c; }
+.lf-btn-sun { background: #f7c548; }
+
+.lf-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fffaf1;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: transform 0.3s var(--spring), background 0.2s;
+}
+.lf-chip:hover {
+  transform: translateY(-3px) rotate(-3deg);
+  background: #f7c548;
+}
+
+/* marker-pen highlight behind words */
+.lf-mark {
+  background: linear-gradient(transparent 55%, var(--mark, #ffb48f) 55%, var(--mark, #ffb48f) 92%, transparent 92%);
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+/* ---------- pop-in on scroll (springy) ---------- */
+.lf-pop {
+  opacity: 0;
+  transform: translateY(46px) scale(0.94) rotate(-2deg);
+  transition: opacity 0.6s ease, transform 1s var(--spring);
+}
+.lf-pop.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- hero: magnetic letters ---------- */
+.lf-letter {
+  display: inline-block;
+  will-change: transform;
+  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+  animation: lf-drop 1.1s var(--spring) backwards;
+  animation-delay: var(--d);
+}
+@keyframes lf-drop {
+  from {
+    translate: 0 -120%;
+    rotate: -25deg;
+    opacity: 0;
+  }
+  60% { opacity: 1; }
+}
+.lf-outline .lf-letter {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+.lf-letter.is-near {
+  color: var(--c);
+}
+.lf-outline .lf-letter.is-near {
+  color: var(--c);
+  -webkit-text-stroke-color: var(--ink);
+}
+
+/* drifting background blobs */
+.lf-blob {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  filter: blur(2px);
+  opacity: 0.75;
+  animation: lf-morph 14s ease-in-out infinite alternate;
+}
+@keyframes lf-morph {
+  0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) rotate(0); }
+  50% { border-radius: 63% 37% 36% 64% / 56% 61% 39% 44%; transform: translate(30px, -20px) rotate(20deg); }
+  100% { border-radius: 38% 62% 51% 49% / 35% 52% 48% 65%; transform: translate(-20px, 25px) rotate(-12deg); }
+}
+
+/* physics stickers (positions are written by StickerField.tsx every frame) */
+.lf-sticker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  will-change: transform;
+}
+.lf-sticker.is-grabbed { cursor: grabbing; }
+.lf-sticker > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.25s var(--spring);
+}
+.lf-sticker:hover > span { transform: scale(1.08); }
+.lf-sticker.is-grabbed > span { transform: scale(1.15); box-shadow: 6px 6px 0 var(--ink); }
+
+/* ---------- marquee tape ---------- */
+.lf-marquee {
+  display: flex;
+  width: max-content;
+  animation: lf-marquee 38s linear infinite;
+}
+.lf-marquee-rev { animation-direction: reverse; }
+.lf-tape:hover .lf-marquee { animation-play-state: paused; }
+@keyframes lf-marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- vinyl ---------- */
+.lf-vinyl {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 28%, rgba(255, 255, 255, 0.07) 28.5% 29%, transparent 29.5%),
+    repeating-radial-gradient(circle, #241c37 0 2px, #2f2547 2px 4px);
+  box-shadow: 0 30px 60px -20px rgba(42, 33, 64, 0.55), inset 0 0 0 6px #1d1630;
+  position: relative;
+}
+.lf-vinyl::after {
+  /* light sheen that stays still while the record spins */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 10%, rgba(255, 255, 255, 0.12) 14%, transparent 20% 60%, rgba(255, 255, 255, 0.08) 64%, transparent 70%);
+}
+
+/* equaliser bars */
+.lf-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.lf-eq i {
+  width: 3px;
+  height: 30%;
+  background: currentColor;
+  border-radius: 2px;
+  animation: lf-eq 0.9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.lf-eq i:nth-child(2) { animation-delay: -0.3s; }
+.lf-eq i:nth-child(3) { animation-delay: -0.6s; }
+.lf-eq i:nth-child(4) { animation-delay: -0.15s; }
+.lf-eq.is-playing i { animation-play-state: running; }
+@keyframes lf-eq {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+/* tracklist accordion */
+.lf-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease-out);
+}
+.lf-collapse[data-open="true"] { grid-template-rows: 1fr; }
+
+/* ---------- sticky-note project cards ---------- */
+.lf-note {
+  position: relative;
+  height: 100%;
+  padding: 2.2rem 1.6rem 1.6rem;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 6px 6px 22px 6px;
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: perspective(900px) rotate(var(--rot)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--spring), box-shadow 0.4s var(--spring);
+}
+.lf-note:hover {
+  transform: perspective(900px) rotate(0deg) translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+  box-shadow: 14px 16px 0 var(--ink);
+}
+.lf-note-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255, 250, 241, 0.75);
+  border: 1px dashed rgba(42, 33, 64, 0.35);
+}
+
+/* ---------- cassettes ---------- */
+.lf-cassette {
+  position: relative;
+  aspect-ratio: 1.6;
+  padding: 7%;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.5s var(--spring);
+}
+.group:hover .lf-cassette { transform: rotate(-3deg) translateY(-6px); }
+.lf-cassette-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 10px;
+  background: #fffaf1;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+.lf-cassette-window {
+  position: relative;
+  margin: 10% auto 0;
+  width: 64%;
+  height: 34%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  background: #2a2140;
+  border-radius: 999px;
+}
+.lf-reel {
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#fffaf1 0 20deg, #d9cfbd 20deg 60deg);
+  border: 3px solid #fffaf1;
+  animation: lf-spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+.group:hover .lf-reel { animation-play-state: running; }
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+.lf-screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fffaf1;
+  border: 1.5px solid var(--ink);
+}
+
+/* ---------- report card ---------- */
+.lf-paper {
+  background-color: #fffaf1;
+  background-image:
+    linear-gradient(90deg, transparent 58px, rgba(255, 122, 92, 0.55) 58px 60px, transparent 60px),
+    repeating-linear-gradient(transparent 0 35px, rgba(42, 33, 64, 0.14) 35px 36px);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.lf-circle-draw path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 1.2s var(--ease-out) 0.4s;
+}
+.is-in .lf-circle-draw path { stroke-dashoffset: 0; }
+
+/* ---------- postcard ---------- */
+.lf-postcard {
+  background: #fffaf1;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 10px 10px 0 var(--ink);
+  transition: transform 1s cubic-bezier(0.55, 0, 0.75, 0.25), opacity 0.9s ease;
+}
+.lf-postcard.is-sent {
+  transform: translate(120vw, -60vh) rotate(28deg) scale(0.6);
+  opacity: 0;
+}
+.lf-line-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed rgba(42, 33, 64, 0.35);
+  padding: 0.4rem 0.1rem;
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.lf-line-input:focus { border-bottom-color: #ff7a5c; border-bottom-style: solid; }
+.lf-line-input::placeholder { color: rgba(93, 82, 114, 0.6); }
+.lf-stamp {
+  /* perforated edge: a thick dotted cream border around a peach frame */
+  padding: 6px;
+  background: #ffb48f;
+  border: 5px dotted #f6eedd;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- custom cursor ---------- */
+.lf-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 85;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: #ff7a5c;
+  mix-blend-mode: multiply;
+  transition: width 0.35s var(--spring), height 0.35s var(--spring), margin 0.35s var(--spring), background 0.3s;
+}
+.lf-cursor.is-big {
+  width: 86px;
+  height: 86px;
+  margin: -43px 0 0 -43px;
+  background: #f7c548;
+}
+.lf-cursor span {
+  font-family: "Caveat", cursive;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.lf-cursor.is-big span { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-grain, .lf-blob, .lf-marquee, .lf-letter, .lf-reel, .lf-eq i { animation: none !important; }
+  .lf-pop { opacity: 1; transform: none; transition: none; }
+  .lf-postcard { transition: opacity 0.3s; }
+  .lf-postcard.is-sent { transform: none; }
+}

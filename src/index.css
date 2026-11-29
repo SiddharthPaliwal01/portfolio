@@ -2,316 +2,462 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Portfolio Design System - Lofi Anime Aesthetic */
+/* Matrix theme. The palette lives in tailwind.config.ts (colors.matrix.*). */
 
+/* Page-level styles are scoped by <html data-theme="…">, set in App.tsx (and early in index.html). */
 @layer base {
-  :root {
-    /* Base Colors - Light Mode */
-    --background: 32 15% 96%;
-    --foreground: 220 15% 20%;
-    
-    /* Card Colors */
-    --card: 0 0% 100%;
-    --card-foreground: 220 15% 20%;
-    
-    /* Interactive Elements */
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 20%;
-    
-    /* Brand Colors - Deep Navy */
-    --primary: 220 25% 25%;
-    --primary-foreground: 0 0% 98%;
-    
-    /* Subtle Backgrounds */
-    --secondary: 32 20% 94%;
-    --secondary-foreground: 220 15% 25%;
-    
-    /* Muted Elements */
-    --muted: 32 15% 92%;
-    --muted-foreground: 220 10% 45%;
-    
-    /* Accent Colors - Lavender */
-    --accent: 260 50% 88%;
-    --accent-foreground: 220 15% 25%;
-    
-    /* Mint Accent */
-    --mint: 150 40% 85%;
-    --mint-foreground: 220 15% 25%;
-    
-    /* Blush Accent */
-    --blush: 350 40% 88%;
-    --blush-foreground: 220 15% 25%;
-    
-    /* Status Colors */
-    --destructive: 0 65% 55%;
-    --destructive-foreground: 0 0% 98%;
-    
-    /* Borders and Inputs */
-    --border: 220 15% 88%;
-    --input: 220 15% 90%;
-    --ring: 260 50% 70%;
-    
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(260 50% 95%), hsl(150 40% 92%), hsl(350 40% 94%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(32 20% 98%));
-    --gradient-accent: linear-gradient(135deg, hsl(260 50% 88%), hsl(150 40% 85%));
-    
-    /* Shadows */
-    --shadow-soft: 0 4px 20px -8px hsl(220 25% 25% / 0.15);
-    --shadow-medium: 0 8px 30px -10px hsl(220 25% 25% / 0.2);
-    --shadow-large: 0 20px 40px -15px hsl(220 25% 25% / 0.25);
-    
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    
-    --radius: 0.75rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    /* Base Colors - Dark Mode */
-    --background: 220 25% 8%;
-    --foreground: 32 15% 95%;
-    
-    /* Card Colors */
-    --card: 220 20% 12%;
-    --card-foreground: 32 15% 95%;
-    
-    /* Interactive Elements */
-    --popover: 220 20% 12%;
-    --popover-foreground: 32 15% 95%;
-    
-    /* Brand Colors - Light */
-    --primary: 32 15% 95%;
-    --primary-foreground: 220 25% 15%;
-    
-    /* Subtle Backgrounds */
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 32 15% 90%;
-    
-    /* Muted Elements */
-    --muted: 220 15% 18%;
-    --muted-foreground: 220 10% 65%;
-    
-    /* Accent Colors - Darker Lavender */
-    --accent: 260 30% 25%;
-    --accent-foreground: 32 15% 90%;
-    
-    /* Dark Mint */
-    --mint: 150 25% 25%;
-    --mint-foreground: 32 15% 90%;
-    
-    /* Dark Blush */
-    --blush: 350 25% 25%;
-    --blush-foreground: 32 15% 90%;
-    
-    /* Status Colors */
-    --destructive: 0 65% 55%;
-    --destructive-foreground: 0 0% 98%;
-    
-    /* Borders and Inputs */
-    --border: 220 15% 25%;
-    --input: 220 15% 20%;
-    --ring: 260 50% 60%;
-    
-    /* Dark Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(220 25% 10%), hsl(260 30% 15%), hsl(150 25% 12%));
-    --gradient-card: linear-gradient(145deg, hsl(220 20% 12%), hsl(220 15% 15%));
-    --gradient-accent: linear-gradient(135deg, hsl(260 30% 25%), hsl(150 25% 25%));
-    
-    /* Dark Shadows */
-    --shadow-soft: 0 4px 20px -8px hsl(0 0% 0% / 0.4);
-    --shadow-medium: 0 8px 30px -10px hsl(0 0% 0% / 0.5);
-    --shadow-large: 0 20px 40px -15px hsl(0 0% 0% / 0.6);
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+  html {
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- matrix ---------- */
+  html[data-theme="matrix"] {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  html[data-theme="matrix"] body {
+    @apply bg-black font-mono text-matrix-soft;
+  }
+  html[data-theme="matrix"] ::selection {
+    background: #00ff41;
+    color: #000;
+  }
+  html[data-theme="matrix"] :focus-visible {
+    outline: 2px solid #00ff41;
+    outline-offset: 3px;
+  }
+  /* Thin green scrollbars, page and shell alike */
+  html[data-theme="matrix"] * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 255, 65, 0.35) transparent;
+  }
+
+  /* ---------- lofi ---------- */
+  html[data-theme="lofi"] {
+    color-scheme: light;
+  }
+  html[data-theme="lofi"] body {
+    @apply bg-lofi-cream font-lofi text-lofi-ink;
+  }
+  html[data-theme="lofi"] ::selection {
+    background: #ffb48f;
+    color: #2a2140;
+  }
+  html[data-theme="lofi"] :focus-visible {
+    outline: 3px dashed #2a2140;
+    outline-offset: 4px;
   }
 }
 
 @layer components {
-  .hero-gradient {
-    background: var(--gradient-hero);
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
-  
-  .card-gradient {
-    background: var(--gradient-card);
-  }
-  
-  .accent-gradient {
-    background: var(--gradient-accent);
-  }
-  
-  .shadow-soft {
-    box-shadow: var(--shadow-soft);
-  }
-  
-  .shadow-medium {
-    box-shadow: var(--shadow-medium);
-  }
-  
-  .shadow-large {
-    box-shadow: var(--shadow-large);
-  }
-  
-  .transition-smooth {
-    transition: var(--transition-smooth);
-  }
-  
-  .transition-bounce {
-    transition: var(--transition-bounce);
-  }
-  
-  .floating-animation {
-    animation: float 6s ease-in-out infinite;
-  }
-  
-  .glow-on-hover {
-    transition: var(--transition-smooth);
-  }
-  
-  .glow-on-hover:hover {
-    box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
-    transform: translateY(-5px);
-  }
-  
-  .bubble-hover {
-    transition: var(--transition-smooth);
-    cursor: pointer;
-  }
-  
-  .bubble-hover:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 35px hsl(var(--accent) / 0.25);
-  }
-  
-  .card-hover {
-    transition: var(--transition-bounce);
-  }
-  
-  .card-hover:hover {
-    transform: translateY(-10px) scale(1.03);
-    box-shadow: 0 20px 40px hsl(var(--accent) / 0.3);
-  }
-  
-  .subtle-hover {
-    transition: var(--transition-smooth);
-  }
-  
-  .subtle-hover:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px hsl(var(--accent) / 0.2);
-  }
-  
-  .skill-bubble:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 10px 25px hsl(var(--accent) / 0.25);
-  }
-}
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
+  .section {
+    @apply relative py-20 sm:py-28;
+    scroll-margin-top: 4rem;
+  }
 
-@keyframes fadeInUp {
-  from {
+  /* Translucent black glass so the rain shows faintly behind content */
+  .panel {
+    @apply relative border border-matrix/20;
+    background: rgba(0, 8, 3, 0.84);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 border border-matrix/50 px-4 py-2.5 text-sm text-matrix transition-all duration-200;
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .btn:hover {
+    @apply border-matrix bg-matrix text-black shadow-glow;
+  }
+  .btn:disabled {
+    @apply cursor-wait opacity-60;
+  }
+  .btn-solid {
+    @apply border-matrix bg-matrix font-bold text-black;
+  }
+  .btn-solid:hover {
+    @apply bg-matrix-bright;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .field {
+    @apply block w-full border border-matrix/25 bg-black/70 px-3 py-2.5 text-matrix-bright caret-matrix outline-none transition-colors;
+  }
+  .field:focus {
+    @apply border-matrix shadow-glow;
+  }
+
+  /* Bracket corners on the ID card */
+  .corner {
+    @apply pointer-events-none absolute h-4 w-4 border-matrix;
+  }
+  .corner-tl {
+    @apply -left-px -top-px border-l-2 border-t-2;
+  }
+  .corner-br {
+    @apply -bottom-px -right-px border-b-2 border-r-2;
+  }
+
+  /* Portrait rendered as a green monochrome; hover reveals the original colours */
+  .photo-frame {
+    @apply relative aspect-[4/5] overflow-hidden border border-matrix/30;
+  }
+  .photo {
+    @apply h-full w-full object-cover transition-[filter] duration-700;
+    filter: grayscale(1) contrast(1.15) brightness(0.9);
+  }
+  .photo-tint {
+    @apply pointer-events-none absolute inset-0 transition-opacity duration-700;
+    background: #00ff41;
+    mix-blend-mode: multiply;
+  }
+  .photo-scan {
+    @apply pointer-events-none absolute inset-0;
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+  }
+  .photo-frame:hover .photo {
+    filter: none;
+  }
+  .photo-frame:hover .photo-tint {
     opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
+@layer utilities {
+  .glow {
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.55);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+  .glow-strong {
+    text-shadow:
+      0 0 6px rgba(0, 255, 65, 0.7),
+      0 0 24px rgba(0, 255, 65, 0.35);
   }
 }
 
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) translateY(30px);
-  }
+/* Blinking block cursor */
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: text-bottom;
+  background: #00ff41;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.7);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
   50% {
-    opacity: 1;
-    transform: scale(1.05) translateY(-10px);
-  }
-  70% {
-    transform: scale(0.9) translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+    opacity: 0;
   }
 }
 
-@keyframes slideInFromLeft {
+/* Darkens the edges of the rain so the centre content stays readable */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.78) 75%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+/* Faint CRT scanlines over everything */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ======================================================================
+   Theme switcher (floating pill, bottom-right). Restyles itself per theme.
+   ====================================================================== */
+.ts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.ts:disabled {
+  cursor: wait;
+}
+.ts-hint {
+  font-size: 11px;
+  opacity: 0.85;
+  transition: transform 0.3s ease;
+}
+.ts:hover .ts-hint {
+  transform: translateX(-4px);
+}
+.ts-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 4px;
+}
+.ts-opt {
+  position: relative;
+  z-index: 1;
+  padding: 6px 12px;
+  font-size: 12px;
+  text-align: center;
+  transition: color 0.4s ease;
+}
+.ts-knob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ts[data-active="lofi"] .ts-knob {
+  transform: translateX(100%);
+}
+
+html[data-theme="matrix"] .ts {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: #00ff41;
+}
+html[data-theme="matrix"] .ts-track {
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(0, 255, 65, 0.5);
+  box-shadow: 0 0 18px rgba(0, 255, 65, 0.25);
+}
+html[data-theme="matrix"] .ts-knob {
+  background: #00ff41;
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.6);
+}
+html[data-theme="matrix"] .ts-opt {
+  color: #45a865;
+}
+html[data-theme="matrix"] .ts-opt.is-on {
+  color: #000;
+  font-weight: 700;
+}
+html[data-theme="matrix"] .ts-hint {
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+}
+
+html[data-theme="lofi"] .ts {
+  font-family: "DM Mono", ui-monospace, monospace;
+  color: #2a2140;
+}
+html[data-theme="lofi"] .ts-hint {
+  font-family: "Caveat", cursive;
+  font-size: 18px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #fffaf1; /* stays readable over the dark footer too */
+  transform: rotate(-3deg);
+}
+@media (max-width: 639px) {
+  .ts-hint {
+    display: none;
+  }
+}
+html[data-theme="lofi"] .ts-track {
+  background: #fffaf1;
+  border: 2px solid #2a2140;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #2a2140;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+html[data-theme="lofi"] .ts:hover .ts-track {
+  transform: translate(-2px, -2px) rotate(-2deg);
+  box-shadow: 6px 6px 0 #2a2140;
+}
+html[data-theme="lofi"] .ts-knob {
+  background: #ffb48f;
+  border: 2px solid #2a2140;
+  border-radius: 999px;
+}
+html[data-theme="lofi"] .ts-opt.is-on {
+  font-weight: 500;
+}
+
+/* ======================================================================
+   Theme transition overlay. Timings mirror ThemeTransition.tsx.
+   ====================================================================== */
+.tt {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+}
+.tt-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at var(--x) var(--y));
+  will-change: clip-path, transform;
+}
+/* 1. colours burst out of the clicked point, one after another */
+.tt-cover .tt-layer {
+  animation: tt-iris 700ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation-delay: calc(var(--i) * 90ms);
+}
+/* 2. the cover leaves, top layer first */
+.tt-reveal .tt-layer {
+  clip-path: circle(150vmax at var(--x) var(--y));
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  animation-fill-mode: forwards;
+  animation-delay: calc((var(--n) - 1 - var(--i)) * 90ms);
+}
+.tt-reveal.tt-lift .tt-layer {
+  animation-name: tt-lift; /* paper sheets peeling up */
+}
+.tt-reveal.tt-scan .tt-layer {
+  animation-name: tt-scan; /* scanned off, top to bottom */
+}
+
+@keyframes tt-iris {
   from {
-    opacity: 0;
-    transform: translateX(-50px);
+    clip-path: circle(0px at var(--x) var(--y));
   }
   to {
-    opacity: 1;
-    transform: translateX(0);
+    clip-path: circle(150vmax at var(--x) var(--y));
   }
 }
-
-@keyframes slideInFromRight {
+@keyframes tt-lift {
   from {
-    opacity: 0;
-    transform: translateX(50px);
+    transform: translateY(0) rotate(0);
   }
   to {
-    opacity: 1;
-    transform: translateX(0);
+    transform: translateY(-125%) rotate(-7deg);
+  }
+}
+@keyframes tt-scan {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(100% 0 0 0);
   }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
+.tt-label {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  opacity: 0;
+}
+.tt-cover .tt-label {
+  animation: tt-fade-in 300ms ease 520ms forwards;
+}
+.tt-reveal .tt-label {
+  opacity: 1;
+  animation: tt-fade-out 200ms ease forwards;
+}
+.tt-to-matrix .tt-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: clamp(16px, 3vw, 24px);
+  color: #00ff41;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+}
+.tt-cursor {
+  width: 0.6em;
+  height: 1.1em;
+  background: #00ff41;
+  animation: blink 0.8s steps(1) infinite;
+}
+.tt-to-lofi .tt-label {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(22px, 4vw, 40px);
+  color: #2a2140;
+}
+.tt-notes i {
+  display: inline-block;
+  font-style: normal;
+  animation: tt-bob 0.9s ease-in-out infinite;
+}
+.tt-notes i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.tt-notes i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes tt-bob {
+  50% {
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+@keyframes tt-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes tt-fade-out {
+  to {
+    opacity: 0;
+  }
 }
 
-.animate-bounce-in {
-  animation: bounceIn 1s ease-out forwards;
-}
-
-.animate-slide-left {
-  animation: slideInFromLeft 0.8s ease-out forwards;
-}
-
-.animate-slide-right {
-  animation: slideInFromRight 0.8s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tt-layer,
+  .tt-reveal .tt-layer {
+    clip-path: none;
+    transform: none;
+  }
+  .tt-cover .tt-layer,
+  .tt-cover .tt-label {
+    animation: tt-fade-in 200ms ease forwards;
+    opacity: 0;
+  }
+  .tt-reveal .tt-layer,
+  .tt-reveal .tt-label {
+    animation: tt-fade-out 200ms ease forwards;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cursor {
+    animation: none;
+  }
 }
